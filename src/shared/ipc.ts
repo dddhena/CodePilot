@@ -1,0 +1,30 @@
+export const IPC_CHANNELS = {
+  APP_GET_INFO: 'app:getInfo',
+  WINDOW_GET_STATE: 'window:getState',
+  WINDOW_MINIMIZE: 'window:minimize',
+  WINDOW_TOGGLE_MAXIMIZE: 'window:toggleMaximize',
+  WINDOW_CLOSE: 'window:close',
+  WINDOW_STATE_CHANGED: 'window:stateChanged',
+  WORKSPACE_SELECT_FOLDER: 'workspace:selectFolder',
+  WORKSPACE_GET_ACTIVE: 'workspace:getActive',
+  WORKSPACE_GET_RECENT: 'workspace:getRecent',
+  WORKSPACE_SET_ACTIVE: 'workspace:setActive',
+} as const;
+
+export type IpcChannel = (typeof IPC_CHANNELS)[keyof typeof IPC_CHANNELS];
+
+export const ALLOWED_INVOKE_CHANNELS = new Set<string>([
+  IPC_CHANNELS.APP_GET_INFO,
+  IPC_CHANNELS.WINDOW_GET_STATE,
+  IPC_CHANNELS.WINDOW_MINIMIZE,
+  IPC_CHANNELS.WINDOW_TOGGLE_MAXIMIZE,
+  IPC_CHANNELS.WINDOW_CLOSE,
+  IPC_CHANNELS.WORKSPACE_SELECT_FOLDER,
+  IPC_CHANNELS.WORKSPACE_GET_ACTIVE,
+  IPC_CHANNELS.WORKSPACE_GET_RECENT,
+  IPC_CHANNELS.WORKSPACE_SET_ACTIVE,
+]);
+
+export const ALLOWED_EVENT_CHANNELS = new Set<string>([
+  IPC_CHANNELS.WINDOW_STATE_CHANGED,
+]);
